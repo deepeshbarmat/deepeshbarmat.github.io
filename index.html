@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Deepesh Kumar — AI Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #111111;
+    --mid: #555555;
+    --light: #999999;
+    --rule: #e0ddd8;
+    --bg: #f7f5f2;
+    --accent: #1a3a4a;
+    --accent-light: #e8eff3;
+    --white: #ffffff;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.4rem 4rem;
+    background: rgba(247,245,242,0.88);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--rule);
+  }
+  .nav-logo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.1rem;
+    color: var(--ink);
+    text-decoration: none;
+    letter-spacing: 0.02em;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    text-decoration: none;
+    color: var(--mid);
+    font-size: 0.82rem;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--ink); }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 80px;
+  }
+  .hero-left {
+    padding: 7rem 3rem 5rem 4rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border-right: 1px solid var(--rule);
+  }
+  .hero-eyebrow {
+    font-size: 0.75rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--light);
+    margin-bottom: 1.8rem;
+    font-weight: 400;
+  }
+  .hero-name {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2.8rem, 4.5vw, 4.2rem);
+    line-height: 1.1;
+    color: var(--ink);
+    margin-bottom: 2rem;
+  }
+  .hero-name span {
+    display: block;
+    font-style: italic;
+    color: var(--accent);
+  }
+  .hero-tagline {
+    font-size: 1.05rem;
+    color: var(--mid);
+    max-width: 420px;
+    line-height: 1.7;
+    margin-bottom: 3rem;
+    font-weight: 300;
+  }
+  .hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    display: inline-block;
+    background: var(--accent);
+    color: var(--white);
+    padding: 0.8rem 1.8rem;
+    text-decoration: none;
+    font-size: 0.82rem;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .btn-primary:hover { background: #0f2535; transform: translateY(-1px); }
+  .btn-secondary {
+    display: inline-block;
+    border: 1px solid var(--rule);
+    color: var(--mid);
+    padding: 0.8rem 1.8rem;
+    text-decoration: none;
+    font-size: 0.82rem;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .btn-secondary:hover { border-color: var(--ink); color: var(--ink); }
+
+  .hero-right {
+    padding: 7rem 4rem 5rem 3rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2.5rem;
+  }
+  .stat-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  .stat {
+    padding: 1.6rem;
+    border: 1px solid var(--rule);
+    background: var(--white);
+    opacity: 0;
+    animation: fadeUp 0.6s ease forwards;
+  }
+  .stat:nth-child(1) { animation-delay: 0.15s; }
+  .stat:nth-child(2) { animation-delay: 0.25s; }
+  .stat:nth-child(3) { animation-delay: 0.35s; }
+  .stat:nth-child(4) { animation-delay: 0.45s; }
+  .stat-number {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2.2rem;
+    color: var(--accent);
+    line-height: 1;
+    margin-bottom: 0.4rem;
+  }
+  .stat-label {
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--light);
+  }
+
+  .bio-block {
+    padding: 1.8rem;
+    background: var(--accent-light);
+    border-left: 2px solid var(--accent);
+    opacity: 0;
+    animation: fadeUp 0.6s ease 0.5s forwards;
+  }
+  .bio-block p {
+    font-size: 0.9rem;
+    color: var(--accent);
+    line-height: 1.8;
+  }
+
+  /* ─── SECTIONS ─── */
+  section { padding: 6rem 4rem; }
+  section:nth-child(even) { background: var(--white); }
+
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 1.5rem;
+    margin-bottom: 3.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--rule);
+  }
+  .section-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--light);
+    font-weight: 400;
+  }
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2rem;
+    color: var(--ink);
+    line-height: 1.2;
+  }
+
+  /* ─── SKILLS ─── */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+  .skill-group {
+    padding: 1.8rem;
+    border: 1px solid var(--rule);
+    background: var(--bg);
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .skill-group:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .skill-group-title {
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 500;
+    margin-bottom: 1rem;
+  }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .tag {
+    font-size: 0.78rem;
+    color: var(--mid);
+    background: var(--white);
+    border: 1px solid var(--rule);
+    padding: 0.25rem 0.7rem;
+    font-weight: 300;
+  }
+
+  /* ─── PROJECTS ─── */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+  }
+  .project-card {
+    padding: 2rem;
+    border: 1px solid var(--rule);
+    background: var(--bg);
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    transition: border-color 0.2s, transform 0.2s;
+    cursor: pointer;
+  }
+  .project-card:hover { border-color: var(--accent); transform: translateY(-3px); }
+  .project-card.featured {
+    grid-column: span 2;
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+  .project-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .project-type {
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--light);
+  }
+  .project-card.featured .project-type { color: rgba(255,255,255,0.5); }
+  .project-arrow {
+    font-size: 1rem;
+    color: var(--light);
+    transition: transform 0.2s;
+  }
+  .project-card:hover .project-arrow { transform: translate(3px, -3px); }
+  .project-card.featured .project-arrow { color: rgba(255,255,255,0.5); }
+  .project-name {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.35rem;
+    color: var(--ink);
+    line-height: 1.3;
+  }
+  .project-card.featured .project-name { color: var(--white); font-size: 1.6rem; }
+  .project-desc {
+    font-size: 0.85rem;
+    color: var(--mid);
+    line-height: 1.7;
+  }
+  .project-card.featured .project-desc { color: rgba(255,255,255,0.7); }
+  .project-stack { display: flex; gap: 0.4rem; flex-wrap: wrap; margin-top: 0.4rem; }
+  .stack-tag {
+    font-size: 0.7rem;
+    padding: 0.2rem 0.6rem;
+    border: 1px solid var(--rule);
+    color: var(--light);
+  }
+  .project-card.featured .stack-tag {
+    border-color: rgba(255,255,255,0.2);
+    color: rgba(255,255,255,0.55);
+  }
+
+  /* ─── EXPERIENCE ─── */
+  .experience-list { display: flex; flex-direction: column; gap: 0; }
+  .exp-item {
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    gap: 2rem;
+    padding: 2rem 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .exp-date {
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+    color: var(--light);
+    padding-top: 0.2rem;
+    font-weight: 400;
+  }
+  .exp-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.15rem;
+    color: var(--ink);
+    margin-bottom: 0.25rem;
+  }
+  .exp-company {
+    font-size: 0.78rem;
+    color: var(--accent);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 0.6rem;
+  }
+  .exp-desc {
+    font-size: 0.85rem;
+    color: var(--mid);
+    line-height: 1.7;
+  }
+
+  /* ─── CONTACT ─── */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+  .contact-left h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2.4rem;
+    color: var(--ink);
+    line-height: 1.2;
+    margin-bottom: 1rem;
+  }
+  .contact-left h2 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+  .contact-left p {
+    font-size: 0.9rem;
+    color: var(--mid);
+    line-height: 1.8;
+    margin-bottom: 2rem;
+  }
+  .contact-links { display: flex; flex-direction: column; gap: 0.75rem; }
+  .contact-link {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    text-decoration: none;
+    color: var(--mid);
+    font-size: 0.85rem;
+    padding: 0.8rem 1rem;
+    border: 1px solid var(--rule);
+    background: var(--white);
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .contact-link:hover { border-color: var(--accent); color: var(--accent); }
+  .contact-link-icon { font-size: 1rem; }
+  .contact-link-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--light);
+    margin-left: auto;
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    padding: 2rem 4rem;
+    border-top: 1px solid var(--rule);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  footer p { font-size: 0.78rem; color: var(--light); }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .hero-left > * {
+    opacity: 0;
+    animation: fadeUp 0.7s ease forwards;
+  }
+  .hero-eyebrow { animation-delay: 0.05s; }
+  .hero-name    { animation-delay: 0.15s; }
+  .hero-tagline { animation-delay: 0.25s; }
+  .hero-cta     { animation-delay: 0.35s; }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 900px) {
+    nav { padding: 1.2rem 1.5rem; }
+    .nav-links { gap: 1.2rem; }
+    .hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-left { padding: 6rem 1.5rem 3rem; border-right: none; border-bottom: 1px solid var(--rule); }
+    .hero-right { padding: 3rem 1.5rem; }
+    .stat-row { grid-template-columns: 1fr 1fr; }
+    section { padding: 4rem 1.5rem; }
+    .skills-grid { grid-template-columns: 1fr; }
+    .projects-grid { grid-template-columns: 1fr; }
+    .project-card.featured { grid-column: span 1; }
+    .exp-item { grid-template-columns: 1fr; gap: 0.5rem; }
+    .contact-grid { grid-template-columns: 1fr; gap: 2rem; }
+    footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">Deepesh Kumar</a>
+  <ul class="nav-links">
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-left">
+    <p class="hero-eyebrow">AI Engineer &nbsp;·&nbsp; Available for Freelance</p>
+    <h1 class="hero-name">
+      Deepesh<br>Kumar<br>
+      <span>Barmat Rajendra</span>
+    </h1>
+    <p class="hero-tagline">
+      I build intelligent systems that go beyond chatbots — agentic pipelines, 
+      RAG architectures, and production-ready AI tools that solve real problems.
+    </p>
+    <div class="hero-cta">
+      <a class="btn-primary" href="#projects">View Projects</a>
+      <a class="btn-secondary" href="#contact">Let's Work Together</a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="stat-row">
+      <div class="stat">
+        <div class="stat-number">7+</div>
+        <div class="stat-label">Years Industry Exp.</div>
+      </div>
+      <div class="stat">
+        <div class="stat-number">M.S.</div>
+        <div class="stat-label">AI — UNSW Sydney</div>
+      </div>
+      <div class="stat">
+        <div class="stat-number">7+</div>
+        <div class="stat-label">AI Projects Built</div>
+      </div>
+      <div class="stat">
+        <div class="stat-number">∞</div>
+        <div class="stat-label">Problems to Solve</div>
+      </div>
+    </div>
+    <div class="bio-block">
+      <p>
+        With seven years of software engineering experience and a completed Master's in AI from 
+        UNSW Sydney, I sit at the intersection of solid engineering and cutting-edge machine learning.
+        From LangGraph-powered agents to multilingual NLP pipelines, I turn research 
+        into reliable, deployable systems — built lean, designed to scale.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-header">
+    <span class="section-label">02</span>
+    <h2 class="section-title">Skills &amp; Tools</h2>
+  </div>
+  <div class="skills-grid">
+    <div class="skill-group">
+      <div class="skill-group-title">Agentic AI &amp; LLMs</div>
+      <div class="skill-tags">
+        <span class="tag">LangGraph</span>
+        <span class="tag">LangChain</span>
+        <span class="tag">FastMCP</span>
+        <span class="tag">RAG Pipelines</span>
+        <span class="tag">Groq API</span>
+        <span class="tag">LangSmith</span>
+        <span class="tag">ChromaDB</span>
+        <span class="tag">Tavily</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">Machine Learning &amp; NLP</div>
+      <div class="skill-tags">
+        <span class="tag">PyTorch</span>
+        <span class="tag">TensorFlow</span>
+        <span class="tag">scikit-learn</span>
+        <span class="tag">xlm-roberta</span>
+        <span class="tag">EfficientNet</span>
+        <span class="tag">Grad-CAM</span>
+        <span class="tag">MLflow</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">Backend &amp; Data Engineering</div>
+      <div class="skill-tags">
+        <span class="tag">Python</span>
+        <span class="tag">FastAPI</span>
+        <span class="tag">PostgreSQL</span>
+        <span class="tag">TimescaleDB</span>
+        <span class="tag">Docker</span>
+        <span class="tag">GitHub Actions</span>
+        <span class="tag">REST APIs</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-header">
+    <span class="section-label">03</span>
+    <h2 class="section-title">Selected Projects</h2>
+  </div>
+  <div class="projects-grid">
+
+    <!-- FEATURED -->
+    <div class="project-card featured">
+      <div class="project-meta">
+        <span class="project-type">Agentic AI · LangGraph · MCP</span>
+        <span class="project-arrow">↗</span>
+      </div>
+      <div class="project-name">Custom MCP Server + Agentic Pipeline</div>
+      <div class="project-desc">
+        Built a full Model Context Protocol server using FastMCP exposing tools for Python execution,
+        file I/O, Git status, and ChromaDB-backed semantic document search. Integrated with a 
+        LangGraph agent for stateful, multi-step task completion with LangSmith tracing.
+      </div>
+      <div class="project-stack">
+        <span class="stack-tag">FastMCP</span>
+        <span class="stack-tag">LangGraph</span>
+        <span class="stack-tag">ChromaDB</span>
+        <span class="stack-tag">LangSmith</span>
+        <span class="stack-tag">Groq</span>
+      </div>
+    </div>
+
+    <!-- ROW 2 -->
+    <div class="project-card">
+      <div class="project-meta">
+        <span class="project-type">MLOps · FastAPI · CI/CD</span>
+        <a href="https://github.com/deepeshbarmat/credit-risk-api" target="_blank" style="text-decoration:none;"><span class="project-arrow">↗</span></a>
+      </div>
+      <div class="project-name">Credit Risk Prediction API</div>
+      <div class="project-desc">
+        End-to-end MLOps system that trains, tracks, packages, and serves a credit risk model.
+        Covers the full production lifecycle — MLflow experiment tracking, FastAPI inference 
+        service, Dockerised deployment, and a GitHub Actions CI pipeline with automated pytest.
+      </div>
+      <div class="project-stack">
+        <span class="stack-tag">FastAPI</span>
+        <span class="stack-tag">MLflow</span>
+        <span class="stack-tag">XGBoost</span>
+        <span class="stack-tag">Docker</span>
+        <span class="stack-tag">GitHub Actions</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-meta">
+        <span class="project-type">MLOps · Recommender Systems</span>
+        <a href="https://github.com/deepeshbarmat/mlops-recommender" target="_blank" style="text-decoration:none;"><span class="project-arrow">↗</span></a>
+      </div>
+      <div class="project-name">MLOps Recommender System</div>
+      <div class="project-desc">
+        Collaborative filtering movie recommender using SGD-based matrix factorization on the 
+        MovieLens dataset (100k+ ratings). MLflow tracks all experiments and serves the model 
+        as a REST API — demonstrating full MLOps practices from training to deployment.
+      </div>
+      <div class="project-stack">
+        <span class="stack-tag">MLflow</span>
+        <span class="stack-tag">scikit-learn</span>
+        <span class="stack-tag">Matrix Factorization</span>
+        <span class="stack-tag">FastAPI</span>
+      </div>
+    </div>
+
+    <!-- ROW 3 -->
+    <div class="project-card">
+      <div class="project-meta">
+        <span class="project-type">NLP · Multilingual</span>
+        <span class="project-arrow">↗</span>
+      </div>
+      <div class="project-name">Multilingual Salary Extraction Pipeline</div>
+      <div class="project-desc">
+        Fine-tuned xlm-roberta-base to extract structured salary information (min, max, 
+        currency, frequency) from multilingual job postings — handling dynamic frequency 
+        terms across languages with standardised output.
+      </div>
+      <div class="project-stack">
+        <span class="stack-tag">xlm-roberta</span>
+        <span class="stack-tag">HuggingFace</span>
+        <span class="stack-tag">PyTorch</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-meta">
+        <span class="project-type">Healthcare ML · Classification</span>
+        <a href="https://github.com/deepeshbarmat/DiabetesHealthClassifier" target="_blank" style="text-decoration:none;"><span class="project-arrow">↗</span></a>
+      </div>
+      <div class="project-name">Diabetes Health Classifier</div>
+      <div class="project-desc">
+        Benchmarked 7 classification algorithms — KNN, Decision Trees, Logistic Regression, 
+        Naive Bayes, LDA, Random Forest, and ANN — on 21 health indicators from the BRFSS2015 
+        dataset to predict diabetes onset.
+      </div>
+      <div class="project-stack">
+        <span class="stack-tag">scikit-learn</span>
+        <span class="stack-tag">Random Forest</span>
+        <span class="stack-tag">ANN</span>
+        <span class="stack-tag">pandas</span>
+      </div>
+    </div>
+
+    <!-- ROW 4 -->
+    <div class="project-card">
+      <div class="project-meta">
+        <span class="project-type">Prompt Engineering · GenAI</span>
+        <span class="project-arrow">↗</span>
+      </div>
+      <div class="project-name">Prompt-Lab</div>
+      <div class="project-desc">
+        Implemented and benchmarked 8 prompting techniques — zero-shot, few-shot, 
+        chain-of-thought, structured output with Pydantic, self-critique, and more — 
+        applied to job posting extraction using the Groq API.
+      </div>
+      <div class="project-stack">
+        <span class="stack-tag">Groq API</span>
+        <span class="stack-tag">Pydantic</span>
+        <span class="stack-tag">Python</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-meta">
+        <span class="project-type">Computer Vision · Deep Learning</span>
+        <span class="project-arrow">↗</span>
+      </div>
+      <div class="project-name">Image Classification with Grad-CAM</div>
+      <div class="project-desc">
+        Built a dual-approach image classifier comparing Bag-of-Visual-Words with SIFT 
+        descriptors against EfficientNet with Grad-CAM explainability — demonstrating 
+        both classical and deep learning pipelines.
+      </div>
+      <div class="project-stack">
+        <span class="stack-tag">EfficientNet</span>
+        <span class="stack-tag">Grad-CAM</span>
+        <span class="stack-tag">SIFT</span>
+        <span class="stack-tag">TensorFlow</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-header">
+    <span class="section-label">04</span>
+    <h2 class="section-title">Experience &amp; Education</h2>
+  </div>
+  <div class="experience-list">
+
+    <div class="exp-item">
+      <div class="exp-date">Sep 2023 — Sep 2025</div>
+      <div>
+        <div class="exp-title">Master of Science — Artificial Intelligence</div>
+        <div class="exp-company">UNSW Sydney</div>
+        <div class="exp-desc">
+          Specialised in agentic AI, NLP, computer vision, and machine learning systems. 
+          Built production-ready AI projects spanning LLM pipelines, multilingual NLP, 
+          and deep learning — with a consistent focus on real-world deployment and evaluation.
+        </div>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-date">2016 — 2023</div>
+      <div>
+        <div class="exp-title">Software Engineer / Database Administrator</div>
+        <div class="exp-company">Oracle Cloud · IT Industry · 7 Years</div>
+        <div class="exp-desc">
+          Seven years of industry experience spanning software development and database engineering
+          on Oracle Cloud platforms. Worked extensively with relational databases, REST APIs, 
+          and backend systems — building a strong foundation in Python, system design, 
+          and production-grade engineering.
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-grid">
+    <div class="contact-left">
+      <h2>Let's build something <em>intelligent</em> together.</h2>
+      <p>
+        I'm currently open to freelance projects in agentic AI development, 
+        LLM pipeline engineering, and Python-based automation. 
+        If you have a problem that could use a smart system to solve it — let's talk.
+      </p>
+      <a class="btn-primary" href="mailto:deepeshbarmat@gmail.com">Send a Message</a>
+    </div>
+    <div>
+      <div class="contact-links">
+        <a class="contact-link" href="https://github.com/deepeshbarmat" target="_blank">
+          <span class="contact-link-icon">⌥</span>
+          github.com/deepeshbarmat
+          <span class="contact-link-label">GitHub</span>
+        </a>
+        <a class="contact-link" href="https://linkedin.com/in/deepeshbarmat" target="_blank">
+          <span class="contact-link-icon">◈</span>
+          linkedin.com/in/deepeshbarmat
+          <span class="contact-link-label">LinkedIn</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 Deepesh Kumar Barmat Rajendra</p>
+  <p>Built for results. Available for hire.</p>
+</footer>
+
+</body>
+</html>
